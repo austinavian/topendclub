@@ -63,7 +63,6 @@ export function initRotators() {
     const featured = slides.filter((s) => s.hasAttribute('data-featured'));
     const others = slides.filter((s) => !s.hasAttribute('data-featured'));
     const list = playlist(featured, others, Number(root.dataset.boost) || 2.5);
-    const caption = root.querySelector<HTMLElement>('[data-rot-caption]');
     const label = root.querySelector<HTMLElement>('[data-rot-label]');
     const every = Number(root.dataset.interval) || 6500;
     root.style.setProperty('--rot-dur', `${every + 1500}ms`);
@@ -72,12 +71,7 @@ export function initRotators() {
     const show = (s: HTMLElement, first = false) =>
       load(s, first).then(() => {
         slides.forEach((x) => x.classList.toggle('is-active', x === s));
-        const alt = s.dataset.alt ?? '';
-        label?.setAttribute('aria-label', alt);
-        if (caption) {
-          caption.classList.remove('is-on');
-          setTimeout(() => { caption.textContent = alt; caption.classList.add('is-on'); }, 400);
-        }
+        label?.setAttribute('aria-label', s.dataset.alt ?? '');
         load(list.peek()); // warm up the next photo
       });
 
